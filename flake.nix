@@ -16,14 +16,14 @@
   outputs =
     { self, nixpkgs, nixos-hardware, home-manager }:
     {
-      nixosConfigurations.ga450km = nixpkgs.lib.nixosSystem {
+      nixosConfigurations.ga605km = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
           ./configuration.nix
           ./hardware-configuration.nix
 
           # nixos-hardware: собираем конфиг из common-модулей (готового модуля
-          # под GA450KM нет — модель слишком новая)
+          # под GA605KM нет — модель слишком новая)
           nixos-hardware.nixosModules.common-cpu-amd          # микрокод AMD
           nixos-hardware.nixosModules.common-cpu-amd-pstate    # amd_pstate + schedutil
           nixos-hardware.nixosModules.common-gpu-amd           # iGPU Radeon 840M

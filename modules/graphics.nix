@@ -24,8 +24,8 @@
       amdgpuBusId = "PCI:5:0:0";
       nvidiaBusId = "PCI:1:0:0";
 
-      # offload.enable форсируется модулем common-gpu-nvidia;
-      enableOffloadCmd = true; # даёт команду nvidia-offload <app>
+      # offload.enable и скрипт nvidia-offload (<app>) common-gpu-nvidia
+      # ставит сам (в специализации battery-saver обе вещи корректно выключаются)
     };
 
     # Сервисы nvidia-suspend/resume/hibernate

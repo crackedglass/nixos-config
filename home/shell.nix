@@ -3,11 +3,11 @@
 }:
 
 {
-  # Yazi: TUI-файловый менеджер; shellIntegration даёт команду y — при выходе
+  # Yazi: TUI-файловый менеджер; zsh-интеграция даёт команду y — при выходе
   # zsh переходит в директорию, где закрылся yazi
   programs.yazi = {
     enable = true;
-    shellIntegration = true;
+    enableZshIntegration = true;
   };
 
   # Alacritty + gruvbox dark; JetBrainsMono Nerd Font для глифов CLI-агентов
@@ -48,7 +48,7 @@
     enable = true;
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
-    ohMyZsh = {
+    oh-my-zsh = {
       enable = true;
       plugins = [
         "git"

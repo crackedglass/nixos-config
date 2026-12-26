@@ -4,9 +4,9 @@
 }:
 
 {
-  # GNOME (Wayland)
+  # GNOME (Wayland): gdm.wayland больше не задаётся — с GNOME 50 опция не
+  # имеет эффекта (Wayland всегда)
   services.displayManager.gdm.enable = true;
-  services.displayManager.gdm.wayland = true;
   services.desktopManager.gnome.enable = true;
 
   # Firefox включён в home/desktop.nix (programs.firefox.enable) — здесь НЕ дублировать.
@@ -46,7 +46,7 @@
 
   environment.systemPackages = with pkgs; [
     gnome-tweaks
-    gnome-sushi # Quick Look: превью файла по пробелу в Nautilus
+    sushi # Quick Look: превью файла по пробелу в Nautilus (бывш. gnome-sushi)
     gnome-notes # Заметки, аналог Notes в macOS (бинарь bijiben)
   ];
 }

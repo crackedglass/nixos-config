@@ -65,6 +65,8 @@
     wordcraft # текстовый процессор: DOCX, ODT, RTF
     deckcraft # презентации: PPTX
     gridcraft # таблицы: XLSX, CSV, TSV
+    lightcraft # фотокаталог и проявка RAW (аналог Lightroom)
+    photocraft # растровый редактор со слоями: PSD/PSB (аналог Photoshop)
 
     # Blender: viewport (EEVEE) работает на GPU и так. Рендер Cycles на RTX 5060
     # через OptiX требует CUDA-сборки (по умолчанию в nixpkgs выключена) —

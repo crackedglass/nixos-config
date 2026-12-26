@@ -1,6 +1,6 @@
 # nixos-config
 
-NixOS-конфигурация для ноутбука **ASUS GA450KM** (Ryzen AI 7 350 «Krackan Point» + RTX 5060 Laptop «Blackwell»):
+NixOS-конфигурация для ноутбука **ASUS GA605KM** (Ryzen AI 7 350 «Krackan Point» + RTX 5060 Laptop «Blackwell»):
 
 - GNOME (Wayland) + GDM
 - NVIDIA open-модули (для Blackwell обязателен `open = true`), PRIME offload
@@ -14,10 +14,10 @@ NixOS-конфигурация для ноутбука **ASUS GA450KM** (Ryzen A
 ## Структура
 
 ```
-flake.nix                  # вход: nixosConfigurations.ga450km
+flake.nix                  # вход: nixosConfigurations.ga605km
 configuration.nix          # импорт системных модулей + stateVersion
 modules/
-  base.nix                 # boot, ядро, сеть, локали, пользователь, zram, firmware
+  base.nix                 # boot, ядро, сеть, кардридер SD Express, локали, пользователь, zram, firmware
   graphics.nix             # NVIDIA: PRIME, powerManagement, battery-saver
   asus.nix                 # cardwire, asusd, лимит заряда
   desktop.nix              # GNOME, терминал по умолчанию, Flatpak, шрифты
@@ -94,7 +94,7 @@ hardware-configuration.nix # РАЗМЕТКА ДИСКА — генерируе�
 6. Установка:
 
    ```
-   sudo nixos-install --extra-experimental-features 'nix-command flakes' --flake .#ga450km
+   sudo nixos-install --extra-experimental-features 'nix-command flakes' --flake .#ga605km
    sudo reboot
    ```
 
@@ -148,7 +148,7 @@ claude mcp add playwright -- playwright-mcp
 cd ~/nixos-config
 git pull
 nix flake update                                   # свежие входы (nixpkgs и пр.)
-sudo nixos-rebuild switch --flake .#ga450km
+sudo nixos-rebuild switch --flake .#ga605km
 ```
 
 Откат, если что-то пошло не так: предыдущие поколения доступны в меню systemd-boot (systemd-boot → «NixOS ... (Generation N)»), либо `sudo nixos-rebuild switch --rollback`.
